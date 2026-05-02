@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import RibbonParallax from "./RibbonParallax";
 import RegisterModal from "./RegisterModal";
 import AnimatedSectionIcons from "./AnimatedSectionIcons";
 import NavRouter from "./NavRouter";
@@ -22,7 +21,6 @@ export default function RootLayout({
     <html lang="en">
       <body>
         {children}
-        <RibbonParallax />
         <RegisterModal />
         <AnimatedSectionIcons />
         <NavRouter />

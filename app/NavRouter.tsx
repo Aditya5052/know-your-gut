@@ -7,9 +7,7 @@ import { usePathname, useRouter } from "next/navigation";
 const NAV_ROUTES: Record<string, string> = {
   "Colon Cancer & Screening": "/colon-cancer-screening",
   "Resources": "/resources",
-  "Diagnosis & Support": "/diagnosis-support",
   "About Us": "/about",
-  "Events": "/events",
 };
 
 /**
@@ -21,14 +19,12 @@ const NAV_ROUTES: Record<string, string> = {
 function routeForCtaText(raw: string): string | null {
   const t = raw.toLowerCase();
   if (t === "register now") return null; // handled by RegisterModal
-  if (/\bevent/.test(t) || /upcoming/.test(t)) return "/events";
   if (/symptom/.test(t) || /screen/.test(t) || /risk\b/.test(t) || /test/.test(t))
     return "/colon-cancer-screening";
   if (/resource/.test(t) || /toolkit/.test(t) || /download/.test(t) || /guide/.test(t) || /infograph/.test(t) || /article/.test(t))
     return "/resources";
   if (/volunteer/.test(t) || /ambassador/.test(t) || /campaign/.test(t) || /movement/.test(t) || /change/.test(t) || /awareness leads/.test(t))
     return "/about";
-  if (/diagnosis/.test(t) || /support/.test(t) || /specialist/.test(t)) return "/diagnosis-support";
   if (/back to home/.test(t) || /home$/.test(t)) return "/";
   return null;
 }

@@ -29,7 +29,7 @@ import {
 } from "@/lib/figmaAssets";
 
 type CardLink = {
-  href: string;
+  href?: string;
   title: string;
   description: string;
   Icon: React.ReactNode;
@@ -70,7 +70,6 @@ const QUICK_ACTIONS: CardLink[] = [
     ),
   },
   {
-    href: "/events",
     title: "Find an Event",
     description: "Join a session near you and learn in person.",
     Icon: (
@@ -179,7 +178,6 @@ const FOOTER_LINKS = [
   { href: "/about", label: "About the Campaign" },
   { href: "/colon-cancer-screening", label: "Colon Cancer & Screening" },
   { href: "/resources", label: "Resources" },
-  { href: "/events", label: "Events" },
   { href: "/about", label: "Get Involved" },
 ];
 
@@ -235,14 +233,14 @@ export default function HomeMobile() {
               Think you are having symptoms?
               <ArrowIcon className="text-white" />
             </Link>
-            <Link
-              href="/events"
+            <button
+              type="button"
               data-name="Button"
               className="kyg-events-cta inline-flex h-[56px] items-center justify-center gap-2 rounded-[8px] bg-[#fec200] px-5 text-center text-[15px] font-bold text-[#022887]"
             >
               Explore Know Your Gut Events
               <ArrowIcon className="text-[#022887]" />
-            </Link>
+            </button>
           </div>
           <p className="mt-3 font-normal font-helvetica text-[#888981] text-[13px]">
             Takes less than 2 minutes to check.
@@ -253,22 +251,30 @@ export default function HomeMobile() {
       {/* Quick action cards */}
       <section className="bg-[#e0edfd] px-5 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {QUICK_ACTIONS.map((card) => (
-            <Link
-              key={card.title}
-              href={card.href}
-              data-name="Container"
-              className="bg-white rounded-[16px] border border-transparent px-6 py-7 flex flex-col items-center text-center gap-3 transition active:scale-[0.99]"
-            >
-              {card.Icon}
-              <h3 className="mt-1 font-medium font-helvetica-neue text-[#022887] text-[20px] leading-[1.3]">
-                {card.title}
-              </h3>
-              <p className="font-normal font-helvetica text-[#888981] text-[15px] leading-[22px]">
-                {card.description}
-              </p>
-            </Link>
-          ))}
+          {QUICK_ACTIONS.map((card) => {
+            const className = "bg-white rounded-[16px] border border-transparent px-6 py-7 flex flex-col items-center text-center gap-3 transition active:scale-[0.99]";
+            const content = (
+              <>
+                {card.Icon}
+                <h3 className="mt-1 font-medium font-helvetica-neue text-[#022887] text-[20px] leading-[1.3]">
+                  {card.title}
+                </h3>
+                <p className="font-normal font-helvetica text-[#888981] text-[15px] leading-[22px]">
+                  {card.description}
+                </p>
+              </>
+            );
+
+            return card.href ? (
+              <Link key={card.title} href={card.href} data-name="Container" className={className}>
+                {content}
+              </Link>
+            ) : (
+              <div key={card.title} data-name="Container" className={className}>
+                {content}
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -400,14 +406,14 @@ export default function HomeMobile() {
             </li>
           ))}
         </ul>
-        <Link
-          href="/events"
+        <button
+          type="button"
           data-name="Button"
           className="kyg-events-cta mt-7 inline-flex h-[52px] items-center justify-center gap-2 rounded-[8px] bg-[#022887] px-6 text-[15px] font-bold text-white"
         >
           See Upcoming Events
           <ArrowIcon className="text-white" />
-        </Link>
+        </button>
       </section>
 
       {/* Be Part of the Change */}

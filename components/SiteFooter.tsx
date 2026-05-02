@@ -6,7 +6,6 @@ const QUICK_LINKS = [
   { label: "About the Campaign", href: "/about" },
   { label: "Colon Cancer & Screening", href: "/colon-cancer-screening" },
   { label: "Resources", href: "/resources" },
-  { label: "Events", href: "/events" },
   { label: "Get Involved", href: "/about" },
 ];
 

@@ -111,7 +111,7 @@ export default function Home() {
             </div>
           </div>
           <div className="absolute content-stretch flex flex-col h-[268.391px] items-start left-[764.5px] top-[64px] w-[284px]" data-node-id="4:480" data-name="Container">
-            <div className="bg-white border border-[rgba(0,0,0,0)] border-solid h-[268.391px] relative rounded-[16px] shrink-0 w-full" data-route="/events" data-node-id="4:481" data-name="Container">
+            <div className="bg-white border border-[rgba(0,0,0,0)] border-solid h-[268.391px] relative rounded-[16px] shrink-0 w-full" data-node-id="4:481" data-name="Container">
               <div className="absolute content-stretch flex flex-col h-[48px] items-start left-[32px] px-[85px] top-[32px] w-[218px]" data-node-id="4:482" data-name="Container">
                 <div className="h-[48px] overflow-clip relative shrink-0 w-full" data-node-id="4:483" data-name="Icon">
                   <div className="absolute inset-[8.33%_16.67%]" data-node-id="4:484" data-name="Vector">
@@ -179,7 +179,7 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <div className="kyg-ribbon-thread kyg-ribbon-thread-start absolute bottom-[63.79%] flex items-center justify-center right-[-207px] top-[26.37%] z-[1] w-[525px] pointer-events-none" style={{ containerType: "size" }}>
+        <div className="kyg-ribbon-thread kyg-ribbon-thread-start absolute bottom-[63.79%] flex items-center justify-center right-[-207px] top-[26.37%] z-[2] w-[525px] pointer-events-none" style={{ containerType: "size" }}>
           <div className="-scale-x-100 flex-none h-[100cqh] w-[100cqw]">
             <div className="relative size-full" data-node-id="58:1646" data-name="Vector">
               <ScrollRibbon variant="start" />
@@ -688,7 +688,7 @@ export default function Home() {
                     Resources
                   </p>
                 </div>
-                <div className="h-[24px] relative shrink-0 w-full" data-route="/events" data-node-id="4:712" data-name="List Item">
+                <div className="h-[24px] relative shrink-0 w-full" data-node-id="4:712" data-name="List Item">
                   <p className="absolute font-normal font-helvetica leading-[24px] left-0 not-italic text-[#888981] text-[16px] top-[-0.5px] whitespace-nowrap" data-node-id="4:713">
                     Events
                   </p>

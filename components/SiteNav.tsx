@@ -13,9 +13,9 @@ import {
 const NAV_LINKS = [
   { label: "Colon Cancer & Screening", href: "/colon-cancer-screening" },
   { label: "Resources", href: "/resources" },
-  { label: "Diagnosis & Support", href: "/diagnosis-support" },
+  { label: "Diagnosis & Support" },
   { label: "About Us", href: "/about" },
-  { label: "Events", href: "/events" },
+  { label: "Events" },
 ];
 
 export default function SiteNav() {
@@ -65,17 +65,32 @@ export default function SiteNav() {
         {/* Desktop nav */}
         <div className="hidden lg:flex items-center gap-1">
           {NAV_LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              data-name="Link"
-              className="relative inline-flex h-10 items-center gap-1 rounded-lg px-4 transition-colors"
-            >
-              <span className="font-helvetica text-base text-[#022887] whitespace-nowrap">
-                {l.label}
-              </span>
-              <img src={iconChevron} alt="" className="block size-4" />
-            </Link>
+            l.href ? (
+              <Link
+                key={l.label}
+                href={l.href}
+                data-name="Link"
+                className="relative inline-flex h-10 items-center gap-1 rounded-lg px-4 transition-colors"
+              >
+                <span className="font-helvetica text-base text-[#022887] whitespace-nowrap">
+                  {l.label}
+                </span>
+                <img src={iconChevron} alt="" className="block size-4" />
+              </Link>
+            ) : (
+              <button
+                key={l.label}
+                type="button"
+                data-name="Link"
+                className="relative inline-flex h-10 cursor-default items-center gap-1 rounded-lg px-4"
+                aria-disabled="true"
+              >
+                <span className="font-helvetica text-base text-[#022887] whitespace-nowrap">
+                  {l.label}
+                </span>
+                <img src={iconChevron} alt="" className="block size-4" />
+              </button>
+            )
           ))}
           <button
             data-name="Button"
@@ -124,18 +139,32 @@ export default function SiteNav() {
         <div className="kyg-drawer-inner">
           <ul className="flex flex-col gap-1 px-6 py-6">
             {NAV_LINKS.map((l) => (
-              <li key={l.href} className="kyg-drawer-link">
-                <Link
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  data-name="Link"
-                  className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-[#022887] hover:bg-[#022887]/5"
-                >
-                  <span>{l.label}</span>
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="9 18 15 12 9 6" />
-                  </svg>
-                </Link>
+              <li key={l.label} className="kyg-drawer-link">
+                {l.href ? (
+                  <Link
+                    href={l.href}
+                    onClick={() => setOpen(false)}
+                    data-name="Link"
+                    className="flex items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-[#022887] hover:bg-[#022887]/5"
+                  >
+                    <span>{l.label}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    data-name="Link"
+                    className="flex w-full cursor-default items-center justify-between rounded-lg px-3 py-3 text-base font-medium text-[#022887]"
+                    aria-disabled="true"
+                  >
+                    <span>{l.label}</span>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </button>
+                )}
               </li>
             ))}
           </ul>

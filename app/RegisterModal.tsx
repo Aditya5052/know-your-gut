@@ -21,9 +21,24 @@ const EMPTY_REGISTRATION: RegistrationValues = {
   time: "",
 };
 
-const SLOT_NUMBER = "SLOT-02-10";
 const CALENDAR_ICON = "/figma/registration-calendar.svg";
-const TIME_SLOTS = ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", "2:00 PM", "3:00 PM"];
+const REGISTRATION_MONTH = new Date(2027, 2, 1);
+const REGISTRATION_YEAR = REGISTRATION_MONTH.getFullYear();
+const REGISTRATION_MONTH_INDEX = REGISTRATION_MONTH.getMonth();
+const TIME_SLOTS = [
+  "9:00 AM",
+  "10:00 AM",
+  "11:00 AM",
+  "12:00 PM",
+  "1:00 PM",
+  "2:00 PM",
+  "3:00 PM",
+  "4:00 PM",
+  "5:00 PM",
+  "6:00 PM",
+  "7:00 PM",
+  "8:00 PM",
+];
 const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const MONTH_FORMATTER = new Intl.DateTimeFormat("en-US", {
   month: "long",
@@ -41,6 +56,7 @@ export default function RegisterModal() {
   const [values, setValues] = useState<RegistrationValues>(EMPTY_REGISTRATION);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errors, setErrors] = useState<RegistrationErrors>({});
+  const [slotNumber, setSlotNumber] = useState("");
   const firstInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -55,6 +71,7 @@ export default function RegisterModal() {
         setStep("form");
         setErrors({});
         setStatus("idle");
+        setSlotNumber("");
         setOpen(true);
       }
     };
@@ -94,6 +111,7 @@ export default function RegisterModal() {
       setValues(EMPTY_REGISTRATION);
       setErrors({});
       setStatus("idle");
+      setSlotNumber("");
       setStep("form");
     }, 200);
   };
@@ -102,8 +120,18 @@ export default function RegisterModal() {
     const next: RegistrationErrors = {};
     if (!values.name.trim()) next.name = "Name is required";
     if (!values.phone.trim()) next.phone = "Phone number is required";
-    if (!values.date.trim()) next.date = "Date is required";
-    if (!values.time.trim()) next.time = "Time is required";
+    if (!values.date.trim()) {
+      next.date = "Date is required";
+    } else if (!isMarch2027Date(parseStoredDate(values.date))) {
+      next.date = "Choose a March 2027 date";
+    }
+    if (!values.time.trim()) {
+      next.time = "Time is required";
+    } else if (!TIME_SLOTS.includes(values.time)) {
+      next.time = "Choose a time between 9 AM and 8 PM";
+    } else if (isBookedTimeSlot(values.date, values.time)) {
+      next.time = "That time slot is unavailable";
+    }
 
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -120,6 +148,7 @@ export default function RegisterModal() {
 
     setStatus("submitting");
     await new Promise((resolve) => window.setTimeout(resolve, 450));
+    setSlotNumber(generateSlotNumber());
     setStatus("idle");
     setStep("confirmation");
   };
@@ -128,6 +157,7 @@ export default function RegisterModal() {
     setValues(EMPTY_REGISTRATION);
     setErrors({});
     setStatus("idle");
+    setSlotNumber("");
     setStep("form");
   };
 
@@ -153,7 +183,7 @@ export default function RegisterModal() {
       ) : (
         <RegistrationConfirmation
           values={values}
-          slotNumber={SLOT_NUMBER}
+          slotNumber={slotNumber}
           onNewRegistration={startNewRegistration}
           onClose={closeModal}
         />
@@ -267,10 +297,16 @@ function RegistrationForm(props: {
           <DateField
             value={values.date}
             error={errors.date}
-            onChange={(value) => onChange("date", value)}
+            onChange={(value) => {
+              onChange("date", value);
+              if (values.time && isBookedTimeSlot(value, values.time)) {
+                onChange("time", "");
+              }
+            }}
           />
 
           <TimeField
+            date={values.date}
             value={values.time}
             error={errors.time}
             onChange={(value) => onChange("time", value)}
@@ -360,7 +396,7 @@ function DateField(props: {
 }) {
   const { value, error, onChange } = props;
   const [open, setOpen] = useState(false);
-  const [visibleMonth, setVisibleMonth] = useState(() => startOfMonth(new Date()));
+  const visibleMonth = REGISTRATION_MONTH;
   const selectedDate = parseStoredDate(value);
   const calendarDays = getCalendarDays(visibleMonth);
   const displayValue = selectedDate ? DATE_FORMATTER.format(selectedDate) : "Select a Date";
@@ -393,8 +429,8 @@ function DateField(props: {
             <button
               type="button"
               aria-label="Previous month"
-              onClick={() => setVisibleMonth(addMonths(visibleMonth, -1))}
-              className="grid size-[30px] place-items-center rounded-[8px] text-[#022887] hover:bg-[#e0edfd]"
+              disabled
+              className="grid size-[30px] place-items-center rounded-[8px] text-[#888981]/45"
             >
               ‹
             </button>
@@ -404,8 +440,8 @@ function DateField(props: {
             <button
               type="button"
               aria-label="Next month"
-              onClick={() => setVisibleMonth(addMonths(visibleMonth, 1))}
-              className="grid size-[30px] place-items-center rounded-[8px] text-[#022887] hover:bg-[#e0edfd]"
+              disabled
+              className="grid size-[30px] place-items-center rounded-[8px] text-[#888981]/45"
             >
               ›
             </button>
@@ -417,7 +453,7 @@ function DateField(props: {
               </div>
             ))}
             {calendarDays.map((day) => {
-              const isCurrentMonth = day.getMonth() === visibleMonth.getMonth();
+              const isAvailableDate = isMarch2027Date(day);
               const isSelected = selectedDate ? isSameDay(day, selectedDate) : false;
               const storedValue = toStoredDate(day);
 
@@ -425,6 +461,7 @@ function DateField(props: {
                 <button
                   type="button"
                   key={storedValue}
+                  disabled={!isAvailableDate}
                   onClick={() => {
                     onChange(storedValue);
                     setOpen(false);
@@ -432,9 +469,9 @@ function DateField(props: {
                   className={`h-[30px] rounded-[8px] font-helvetica text-[13px] leading-[18px] transition ${
                     isSelected
                       ? "bg-[#022887] font-bold text-white shadow-[0_10px_20px_-12px_rgba(2,40,135,0.75)]"
-                      : isCurrentMonth
+                      : isAvailableDate
                         ? "text-[#022887] hover:bg-[#fec200]"
-                        : "text-[#888981]/45 hover:bg-[#e0edfd]"
+                        : "cursor-not-allowed text-[#888981]/30"
                   }`}
                 >
                   {day.getDate()}
@@ -450,11 +487,12 @@ function DateField(props: {
 }
 
 function TimeField(props: {
+  date: string;
   value: string;
   error?: string;
   onChange: (value: string) => void;
 }) {
-  const { value, error, onChange } = props;
+  const { date, value, error, onChange } = props;
   const [open, setOpen] = useState(false);
 
   return (
@@ -481,10 +519,11 @@ function TimeField(props: {
         <div
           role="listbox"
           aria-label="Time slots"
-          className="absolute left-0 top-[82px] z-[4] grid w-[400px] grid-cols-2 gap-[8px] rounded-[14px] border border-[rgba(2,40,135,0.12)] bg-white p-[12px] shadow-[0_22px_55px_-24px_rgba(2,40,135,0.55)]"
+          className="absolute left-0 top-[82px] z-[4] grid w-[400px] grid-cols-3 gap-[8px] rounded-[14px] border border-[rgba(2,40,135,0.12)] bg-white p-[12px] shadow-[0_22px_55px_-24px_rgba(2,40,135,0.55)]"
         >
           {TIME_SLOTS.map((slot) => {
             const isSelected = value === slot;
+            const isBooked = isBookedTimeSlot(date, slot);
 
             return (
               <button
@@ -492,6 +531,7 @@ function TimeField(props: {
                 role="option"
                 aria-selected={isSelected}
                 key={slot}
+                disabled={isBooked}
                 onClick={() => {
                   onChange(slot);
                   setOpen(false);
@@ -499,7 +539,9 @@ function TimeField(props: {
                 className={`h-[42px] rounded-[10px] border font-helvetica text-[15px] leading-[22px] transition ${
                   isSelected
                     ? "border-[#022887] bg-[#022887] font-bold text-white"
-                    : "border-[#e0edfd] bg-[#e0edfd]/45 text-[#022887] hover:border-[#fec200] hover:bg-[#fec200]"
+                    : isBooked
+                      ? "cursor-not-allowed border-[#e2e3df] bg-[#f5f5f2] text-[#888981]/45 opacity-75"
+                      : "border-[#e0edfd] bg-[#e0edfd]/45 text-[#022887] hover:border-[#fec200] hover:bg-[#fec200]"
                 }`}
               >
                 {slot}
@@ -607,10 +649,6 @@ function startOfMonth(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), 1);
 }
 
-function addMonths(date: Date, amount: number) {
-  return new Date(date.getFullYear(), date.getMonth() + amount, 1);
-}
-
 function getCalendarDays(month: Date) {
   const firstDay = startOfMonth(month);
   const start = new Date(firstDay);
@@ -640,6 +678,34 @@ function parseStoredDate(value: string) {
 function formatStoredDate(value: string) {
   const date = parseStoredDate(value);
   return date ? DATE_FORMATTER.format(date) : "";
+}
+
+function isMarch2027Date(date: Date | null) {
+  return (
+    !!date &&
+    date.getFullYear() === REGISTRATION_YEAR &&
+    date.getMonth() === REGISTRATION_MONTH_INDEX
+  );
+}
+
+function isBookedTimeSlot(dateValue: string, slot: string) {
+  const date = parseStoredDate(dateValue);
+  const slotIndex = TIME_SLOTS.indexOf(slot);
+  if (!date || !isMarch2027Date(date) || slotIndex < 0) return false;
+
+  const day = date.getDate();
+  const seed = day * 17 + slotIndex * 11;
+  return seed % 5 === 0 || seed % 11 === 0;
+}
+
+function generateSlotNumber() {
+  const section = randomTwoDigitNumber(1, 12);
+  const sequence = randomTwoDigitNumber(1, 99);
+  return `SLOT-${section}-${sequence}`;
+}
+
+function randomTwoDigitNumber(min: number, max: number) {
+  return String(Math.floor(Math.random() * (max - min + 1)) + min).padStart(2, "0");
 }
 
 function isSameDay(a: Date, b: Date) {
