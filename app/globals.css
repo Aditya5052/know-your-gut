@@ -1,26 +1,652 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-helvetica: Helvetica, Arial, sans-serif;
+  --font-helvetica-neue: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --color-navy: #022887;
+  --color-yellow: #FEC200;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #ffffff;
+  color: #11120D;
+  font-family: Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================
+   Hover interactions — buttons & cards
+   ============================================ */
+
+/* All Figma buttons get smooth transitions */
+[data-name="Button"] {
+  cursor: pointer;
+  transition:
+    background-color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Smooth icon recoloring on button hover */
+[data-name="Button"] img {
+  transition: filter 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Yellow CTA → flips to blue, with yellow text + yellow ring + navy glow */
+[data-name="Button"][class*="bg-[#fec200]"]:hover {
+  background-color: #022887 !important;
+  color: #fec200 !important;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 0 0 2px #FEC200, 0 14px 32px -8px rgba(2, 40, 135, 0.45);
+}
+[data-name="Button"][class*="bg-[#fec200]"]:hover p {
+  color: #fec200 !important;
+}
+[data-name="Button"][class*="bg-[#fec200]"]:hover span {
+  color: #fec200 !important;
+}
+/* Icons inside the yellow CTA were navy — flip them to yellow so they're visible on the new navy bg */
+[data-name="Button"][class*="bg-[#fec200]"]:hover img {
+  filter: brightness(0) saturate(100%) invert(73%) sepia(64%) saturate(1696%) hue-rotate(1deg) brightness(105%) contrast(102%);
+}
+
+/* Blue CTA → flips to yellow, with navy text + warm glow */
+[data-name="Button"][class*="bg-[#022887]"]:hover {
+  background-color: #fec200 !important;
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 14px 32px -8px rgba(254, 194, 0, 0.55);
+}
+[data-name="Button"][class*="bg-[#022887]"]:hover p {
+  color: #022887 !important;
+}
+/* Icons inside the navy CTA were white — flip them to navy so they're visible on the new yellow bg */
+[data-name="Button"][class*="bg-[#022887]"]:hover img {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(99%) saturate(4150%) hue-rotate(238deg) brightness(72%) contrast(96%);
+}
+
+.kyg-symptoms-cta:hover,
+.kyg-events-cta:hover {
+  box-shadow:
+    inset 0 0 0 1.5px rgba(2, 40, 135, 0.45),
+    0 14px 32px -8px rgba(254, 194, 0, 0.55) !important;
+}
+
+.kyg-awareness-callout {
+  transition:
+    background-color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard),
+    box-shadow 220ms var(--ease-standard),
+    transform 220ms var(--ease-standard);
+}
+
+.kyg-awareness-callout p {
+  transition: color 220ms var(--ease-standard);
+}
+
+.kyg-awareness-callout:hover {
+  background-color: #022887 !important;
+  border-color: #FEC200 !important;
+  box-shadow: 0 0 0 2px rgba(254, 194, 0, 0.85), 0 14px 32px -8px rgba(2, 40, 135, 0.35);
+  transform: translateY(-2px);
+}
+
+.kyg-awareness-callout:hover p {
+  color: #FEC200 !important;
+}
+
+[data-route] {
+  cursor: pointer;
+}
+
+/* Nav items (transparent buttons + Figma "Link" containers) — soft navy tint
+   on hover, yellow underline grows from the center. Text color stays navy so
+   it never disappears against the white nav bar. */
+[data-name="Navigation"] [data-name="Button"]:not([class*="bg-[#fec200]"]):not([class*="bg-[#022887]"]),
+[data-name="Navigation"] [data-name="Link"] {
+  cursor: pointer;
+  /* The Figma button is already absolutely positioned; the SiteNav Link is
+     position: absolute too. Both work as the offset parent for ::after. */
+}
+
+[data-name="Navigation"] [data-name="Button"]:not([class*="bg-[#fec200]"]):not([class*="bg-[#022887]"]):hover,
+[data-name="Navigation"] [data-name="Link"]:hover {
+  background-color: rgba(2, 40, 135, 0.06) !important;
+}
+
+/* Underline indicator (used for both :hover and the data-current marker) */
+[data-name="Navigation"] [data-name="Button"]:not([class*="bg-[#fec200]"]):not([class*="bg-[#022887]"])::after,
+[data-name="Navigation"] [data-name="Link"]::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 4px;
+  height: 2px;
+  background-color: #FEC200;
+  border-radius: 999px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+[data-name="Navigation"] [data-name="Button"]:not([class*="bg-[#fec200]"]):not([class*="bg-[#022887]"]):hover::after,
+[data-name="Navigation"] [data-name="Link"]:hover::after,
+[data-name="Navigation"] [data-current="true"]::after {
+  transform: scaleX(1);
+}
+
+/* White cards lift + glow + navy border on hover */
+[data-name="Container"][class*="bg-white"][class*="rounded-[16px]"] {
+  transition:
+    transform 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 320ms cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-name="Container"][class*="bg-white"][class*="rounded-[16px]"]:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(2, 40, 135, 0.22);
+  border-color: #022887 !important;
+}
+
+/* FAQ accordion items (rounded-[12px] with grey border) */
+[data-name="Container"][class*="rounded-[12px]"][class*="border-[#888981]"] {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+[data-name="Container"][class*="rounded-[12px]"][class*="border-[#888981]"]:hover {
+  border-color: #022887 !important;
+  box-shadow: 0 8px 20px -6px rgba(2, 40, 135, 0.18);
+  transform: translateY(-1px);
+}
+
+/* Filter pills on Resources page */
+[data-name="Tab"]:hover,
+[class*="rounded-[16777200px]"][data-name="Container"]:hover {
+  cursor: pointer;
+}
+
+/* Logo: target the Figma logo across all 3 pages by its unique class pattern.
+   The wordmark wrapper is the only inline-grid + leading-[0] element inside Navigation. */
+[data-name="Navigation"] [class*="leading-[0]"][class*="inline-grid"] {
+  cursor: pointer;
+  transition: transform 220ms ease, filter 220ms ease;
+}
+[data-name="Navigation"] [class*="leading-[0]"][class*="inline-grid"]:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 0 0.5px #FEC200);
+}
+[data-name="Navigation"] [class*="leading-[0]"][class*="inline-grid"] * {
+  cursor: pointer;
+}
+
+/* ============================================
+   Scroll-linked ribbon motion
+   ============================================ */
+
+/* Ribbons (large Vector elements) get scroll-driven drift via CSS variable */
+[data-name="Vector"] {
+  --ribbon-shift: 0px;
+  --ribbon-x-shift: 0px;
+  --ribbon-reveal: 1;
+  --ribbon-clip: 0%;
+  --ribbon-flow-shift: 0px;
+  --ribbon-opacity: 1;
+  --ribbon-scale: 1;
+  transition: transform 80ms linear;
+}
+
+/* The actual transform is layered on the Vector wrapper via inline style from JS,
+   but we also apply a subtle base CSS shift using a custom property */
+.ribbon-parallax {
+  transform: translateY(var(--ribbon-shift, 0px)) translateX(var(--ribbon-x-shift, 0px));
+  will-change: transform;
+}
+
+.kyg-ribbon-thread {
+  --kyg-ribbon-progress: 1;
+  overflow: visible;
+  will-change: transform;
+}
+
+.kyg-ribbon-svg {
+  display: block;
+  height: 100%;
+  overflow: visible;
+  width: 100%;
+}
+
+.kyg-ribbon-thread-end-head .kyg-ribbon-svg {
+  clip-path: inset(0 0 56% 0);
+}
+
+.kyg-ribbon-thread-end-underpass .kyg-ribbon-svg {
+  clip-path: inset(34% 0 31% 0);
+}
+
+.kyg-ribbon-thread-end-tail .kyg-ribbon-svg {
+  clip-path: inset(63% 0 0 0);
+}
+
+.kyg-ribbon-mask-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--kyg-ribbon-progress, 0));
+  transition: stroke-dashoffset 80ms linear;
+  will-change: stroke-dashoffset;
+}
+
+.kyg-ribbon-arrow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--kyg-ribbon-progress, 0));
+  transition: stroke-dashoffset 80ms linear;
+  vector-effect: non-scaling-stroke;
+}
+
+.kyg-ribbon-flow {
+  opacity: var(--ribbon-opacity, 1);
+  clip-path: inset(var(--ribbon-clip, 0%) 0 0 0);
+  transform:
+    translateY(calc(var(--ribbon-shift, 0px) + var(--ribbon-flow-shift, 0px)))
+    translateX(var(--ribbon-x-shift, 0px))
+    scale(var(--ribbon-scale, 1));
+  transform-origin: 50% 0%;
+  will-change: clip-path, opacity, transform;
+}
+
+/* Smooth scroll across the page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   Page transitions
+   ============================================ */
+
+@keyframes kyg-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.kyg-page-enter {
+  animation: kyg-page-enter 460ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Route progress bar sweep */
+@keyframes kyg-progress-sweep {
+  0%   { transform: scaleX(0);    opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { transform: scaleX(0.55); }
+  100% { transform: scaleX(1);    opacity: 0; }
+}
+@keyframes kyg-progress-shimmer {
+  from { background-position: 0% 0; }
+  to   { background-position: 200% 0; }
+}
+.kyg-progress-anim {
+  animation:
+    kyg-progress-sweep 720ms cubic-bezier(0.16, 1, 0.3, 1) forwards,
+    kyg-progress-shimmer 720ms linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kyg-page-enter { animation: none; }
+  .kyg-progress-anim { animation: none; }
+  .kyg-ribbon-flow {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .kyg-ribbon-thread {
+    --kyg-ribbon-progress: 1;
+  }
+
+}
+
+/* Mobile menu drawer used by the responsive source navigation. */
+.kyg-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  overflow: hidden;
+  transition: grid-template-rows 380ms var(--ease-out-expo);
+}
+
+.kyg-drawer-open {
+  grid-template-rows: 1fr;
+}
+
+.kyg-drawer-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.kyg-drawer-link {
+  opacity: 0;
+  transform: translateX(-12px);
+  transition:
+    opacity 280ms var(--ease-out-expo),
+    transform 280ms var(--ease-out-expo),
+    background-color 180ms var(--ease-standard);
+}
+
+.kyg-drawer-open .kyg-drawer-link {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.kyg-drawer-open .kyg-drawer-link:nth-child(1) {
+  transition-delay: 60ms;
+}
+
+.kyg-drawer-open .kyg-drawer-link:nth-child(2) {
+  transition-delay: 120ms;
+}
+
+.kyg-drawer-open .kyg-drawer-link:nth-child(3) {
+  transition-delay: 180ms;
+}
+
+.kyg-drawer-open .kyg-drawer-link:nth-child(4) {
+  transition-delay: 240ms;
+}
+
+.kyg-drawer-open .kyg-drawer-link:nth-child(5) {
+  transition-delay: 300ms;
+}
+
+.kyg-footer-link {
+  cursor: pointer;
+}
+
+/* Hide native scrollbar on horizontal scrollers (e.g. mobile filter pills) */
+.kyg-no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.kyg-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.kyg-footer-link span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background: var(--color-yellow);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 240ms var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.kyg-footer-link:hover span {
+  color: var(--color-navy);
+}
+
+.kyg-footer-link:hover span::after {
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kyg-drawer {
+    transition: none;
+  }
+
+  .kyg-drawer-link {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================
+   Register modal
+   ============================================ */
+
+@keyframes kyg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes kyg-pop-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes kyg-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kyg-check-pop {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes kyg-check-draw {
+  from { stroke-dashoffset: 30; }
+  to { stroke-dashoffset: 0; }
+}
+
+.kyg-backdrop {
+  animation: kyg-fade-in 200ms ease-out;
+}
+
+.kyg-modal {
+  animation: kyg-pop-in 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The Register modal is built on a 400px-wide absolutely-positioned form
+   (Figma export). On phones < ~480px the box overflows the viewport. Scale
+   the entire box to fit so its internal layout never has to change. */
+@media (max-width: 480px) {
+  div[role="dialog"][aria-modal="true"] {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    padding-top: 16px !important;
+    padding-bottom: 16px !important;
+  }
+  .kyg-modal {
+    --kyg-modal-scale: 0.95;
+    width: 448px !important;
+    max-width: none !important;
+    flex-shrink: 0 !important;
+    transform: scale(var(--kyg-modal-scale)) !important;
+    transform-origin: center center;
+  }
+}
+@media (max-width: 430px) {
+  .kyg-modal { --kyg-modal-scale: 0.88; }
+}
+@media (max-width: 400px) {
+  .kyg-modal { --kyg-modal-scale: 0.82; }
+}
+@media (max-width: 375px) {
+  .kyg-modal { --kyg-modal-scale: 0.78; }
+}
+@media (max-width: 340px) {
+  .kyg-modal { --kyg-modal-scale: 0.7; }
+}
+
+.kyg-spin {
+  animation: kyg-spin 800ms linear infinite;
+  transform-origin: center;
+}
+
+.kyg-check-wrap {
+  animation: kyg-check-pop 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.kyg-check {
+  stroke-dasharray: 30;
+  animation: kyg-check-draw 380ms ease-out 200ms both;
+}
+
+/* Inputs — branded focus state */
+.kyg-input {
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.kyg-input:focus,
+.kyg-input:focus-visible {
+  border-color: #022887;
+  box-shadow: 0 0 0 4px rgba(2, 40, 135, 0.14);
+}
+
+/* ============================================
+   "Be Part of the Change" animated icons
+   ============================================ */
+
+/* Custom inline SVG icons for the 4 yellow CTAs */
+.kyg-anim-svg {
+  color: #022887;
+  transition: color 220ms ease, transform 220ms ease;
+  overflow: visible;
+}
+
+/* Flip color to yellow when the surrounding (yellow→navy) button is hovered */
+.kyg-anim-btn:hover .kyg-anim-svg {
+  color: #FEC200;
+}
+
+/* --- Heart-on-hand: heart lifts off the palm and pulses --- */
+.kyg-heart-shape {
+  transform-origin: center;
+  transform-box: fill-box;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.kyg-anim-btn[data-kyg-icon="58:1475"]:hover .kyg-heart-shape {
+  animation: kyg-heart-beat 0.95s ease-in-out 0.18s infinite;
+}
+@keyframes kyg-heart-beat {
+  0%, 100% { transform: translate(-1px, -4px) scale(1); }
+  18%      { transform: translate(-1px, -5px) scale(1.14); }
+  35%      { transform: translate(-1px, -4px) scale(0.96); }
+  55%      { transform: translate(-1px, -5px) scale(1.10); }
+  75%      { transform: translate(-1px, -4px) scale(0.99); }
+}
+
+/* --- Megaphone: sound waves emanate in sequence --- */
+.kyg-mega-wave {
+  opacity: 0;
+  transform-origin: 23px 20px;
+  transform-box: fill-box;
+}
+.kyg-anim-btn[data-kyg-icon="58:1486"]:hover .kyg-wave-1 { animation: kyg-wave 1.1s ease-out infinite; }
+.kyg-anim-btn[data-kyg-icon="58:1486"]:hover .kyg-wave-2 { animation: kyg-wave 1.1s ease-out 0.18s infinite; }
+.kyg-anim-btn[data-kyg-icon="58:1486"]:hover .kyg-wave-3 { animation: kyg-wave 1.1s ease-out 0.36s infinite; }
+.kyg-anim-btn[data-kyg-icon="58:1486"]:hover .kyg-mega-body {
+  animation: kyg-mega-shake 0.18s ease-in-out 4 alternate;
+}
+@keyframes kyg-wave {
+  0%   { opacity: 0; transform: translateX(-3px) scale(0.7); }
+  35%  { opacity: 1; }
+  100% { opacity: 0; transform: translateX(3px) scale(1.15); }
+}
+@keyframes kyg-mega-shake {
+  0%   { transform: rotate(-2deg); }
+  100% { transform: rotate(2deg); }
+}
+
+/* --- Calendar: dates rotate (15 → 22 → 8 → ...) --- */
+.kyg-cal-d {
+  opacity: 0;
+}
+.kyg-anim-btn[data-kyg-icon="58:1495"]:hover .kyg-cal-d1 { animation: kyg-cal-flip 1.5s steps(1) infinite; }
+.kyg-anim-btn[data-kyg-icon="58:1495"]:hover .kyg-cal-d2 { animation: kyg-cal-flip 1.5s steps(1) -1s infinite; }
+.kyg-anim-btn[data-kyg-icon="58:1495"]:hover .kyg-cal-d3 { animation: kyg-cal-flip 1.5s steps(1) -0.5s infinite; }
+@keyframes kyg-cal-flip {
+  0%, 33%   { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+/* Idle state (no hover): show "15" */
+.kyg-anim-btn[data-kyg-icon="58:1495"] .kyg-cal-d1 { opacity: 1; }
+.kyg-anim-btn[data-kyg-icon="58:1495"]:hover .kyg-cal-d1 { /* overridden by animation */ }
+/* Subtle calendar body bounce on hover */
+.kyg-anim-btn[data-kyg-icon="58:1495"]:hover .kyg-icon-calendar > rect {
+  animation: kyg-cal-bounce 1.5s ease-in-out infinite;
+  transform-origin: 20px 22px;
+  transform-box: fill-box;
+}
+@keyframes kyg-cal-bounce {
+  0%, 33%, 100% { transform: scale(1); }
+  16%           { transform: scale(1.04); }
+}
+
+/* --- Bell: whole bell rocks side to side, dot shimmer --- */
+.kyg-bell-body {
+  transform-origin: 50% 8%;
+  transform-box: fill-box;
+}
+.kyg-bell-dot {
+  opacity: 0;
+}
+.kyg-anim-btn[data-kyg-icon="58:1506"]:hover .kyg-bell-body {
+  animation: kyg-bell-ring 0.5s cubic-bezier(0.36, 0, 0.66, -0.56) infinite alternate;
+}
+.kyg-anim-btn[data-kyg-icon="58:1506"]:hover .kyg-dot-l {
+  animation: kyg-bell-shimmer 0.6s ease-out infinite;
+}
+.kyg-anim-btn[data-kyg-icon="58:1506"]:hover .kyg-dot-r {
+  animation: kyg-bell-shimmer 0.6s ease-out 0.3s infinite;
+}
+@keyframes kyg-bell-ring {
+  0%   { transform: rotate(-12deg); }
+  100% { transform: rotate(12deg); }
+}
+@keyframes kyg-bell-shimmer {
+  0%   { opacity: 0; transform: scale(0.4); }
+  40%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.6); }
+}
+
+/* Submit button — full color swap on hover, lift, glow.
+   Override !important from generic [data-name="Button"] rule above. */
+.kyg-submit {
+  transition:
+    background-color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    color 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    transform 220ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 220ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.kyg-submit:hover:not(:disabled) {
+  background-color: #022887;
+  color: #fec200;
+  transform: translateY(-2px) scale(1.01);
+  box-shadow: 0 0 0 2px #FEC200, 0 14px 32px -8px rgba(2, 40, 135, 0.45);
+}
+.kyg-submit:disabled {
+  opacity: 0.7;
+}
+
+.kyg-secondary-action {
+  transition:
+    background-color 220ms var(--ease-standard),
+    border-color 220ms var(--ease-standard),
+    color 220ms var(--ease-standard),
+    transform 220ms var(--ease-standard),
+    box-shadow 220ms var(--ease-standard);
+}
+
+.kyg-secondary-action:hover {
+  background-color: rgba(2, 40, 135, 0.06);
+  border-color: #022887;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -18px rgba(2, 40, 135, 0.55);
 }
