@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import RegisterModal from "./RegisterModal";
 import AnimatedSectionIcons from "./AnimatedSectionIcons";
@@ -27,6 +29,8 @@ export default function RootLayout({
         <RouteProgress />
         <NavActiveIndicator />
         <FooterEnhancer />
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
