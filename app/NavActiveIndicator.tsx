@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 const PATH_TO_LABEL: Record<string, string> = {
   "/colon-cancer-screening": "Colon Cancer & Screening",
   "/resources": "Resources",
-  "/about": "About Us",
 };
 
 /**

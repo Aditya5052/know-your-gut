@@ -3,10 +3,10 @@
 import Link from "next/link";
 
 const QUICK_LINKS = [
-  { label: "About the Campaign", href: "/about" },
+  { label: "About the Campaign" },
   { label: "Colon Cancer & Screening", href: "/colon-cancer-screening" },
   { label: "Resources", href: "/resources" },
-  { label: "Get Involved", href: "/about" },
+  { label: "Get Involved" },
 ];
 
 /**
@@ -35,12 +35,18 @@ export default function SiteFooter() {
                 data-name="List Item"
                 className="kyg-footer-link inline-block w-fit"
               >
-                <Link
-                  href={l.href}
-                  className="text-base text-[#4A4B43] transition-colors"
-                >
-                  <span className="relative inline-block">{l.label}</span>
-                </Link>
+                {l.href ? (
+                  <Link
+                    href={l.href}
+                    className="text-base text-[#4A4B43] transition-colors"
+                  >
+                    <span className="relative inline-block">{l.label}</span>
+                  </Link>
+                ) : (
+                  <span className="relative inline-block text-base text-[#4A4B43]">
+                    {l.label}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

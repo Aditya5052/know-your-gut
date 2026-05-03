@@ -140,7 +140,7 @@ export default function Home() {
             </div>
           </div>
           <div className="absolute content-stretch flex flex-col h-[268.391px] items-start left-[1080.5px] top-[64px] w-[284px]" data-node-id="4:491" data-name="Container">
-            <div className="bg-white border border-[rgba(0,0,0,0)] border-solid h-[268.391px] relative rounded-[16px] shrink-0 w-full" data-route="/about" data-node-id="4:492" data-name="Container">
+            <div className="bg-white border border-[rgba(0,0,0,0)] border-solid h-[268.391px] relative rounded-[16px] shrink-0 w-full" data-node-id="4:492" data-name="Container">
               <div className="absolute h-[31.195px] left-[32px] top-[96px] w-[218px]" data-node-id="4:493" data-name="Heading 3">
                 <p className="-translate-x-1/2 absolute font-medium font-helvetica-neue leading-[31.2px] left-[108.66px] not-italic text-[#022887] text-[24px] text-center top-0 whitespace-nowrap" data-node-id="4:494">
                   Get Involved
@@ -675,7 +675,7 @@ export default function Home() {
                 </p>
               </div>
               <div className="content-stretch flex flex-col gap-[8px] h-[152px] items-start relative shrink-0 w-full" data-node-id="4:705" data-name="List">
-                <div className="h-[24px] relative shrink-0 w-full" data-route="/about" data-node-id="4:706" data-name="List Item">
+                <div className="h-[24px] relative shrink-0 w-full" data-node-id="4:706" data-name="List Item">
                   <p className="absolute font-normal font-helvetica leading-[24px] left-0 not-italic text-[#888981] text-[16px] top-[-0.5px] whitespace-nowrap" data-node-id="4:707">
                     About the Campaign
                   </p>
@@ -693,7 +693,7 @@ export default function Home() {
                     Events
                   </p>
                 </div>
-                <div className="h-[24px] relative shrink-0 w-full" data-route="/about" data-node-id="4:714" data-name="List Item">
+                <div className="h-[24px] relative shrink-0 w-full" data-node-id="4:714" data-name="List Item">
                   <p className="absolute font-normal font-helvetica leading-[24px] left-0 not-italic text-[#888981] text-[16px] top-[-0.5px] whitespace-nowrap" data-node-id="4:715">
                     Get Involved
                   </p>

@@ -182,7 +182,7 @@ export default function ColonCancerScreening() {
           </div>
           <div className="absolute h-[219.5px] left-[172.5px] right-[172.5px] top-[236px]" data-node-id="5:879" data-name="Container">
             <div className="absolute bg-white border border-[#888981] border-solid h-[219.5px] left-0 rounded-[16px] top-0 w-[270px]" data-node-id="5:880" data-name="Container">
-              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16777200px] size-[80px] top-[32px]" data-node-id="5:881" data-name="Container">
+              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16px] size-[80px] top-[32px]" data-node-id="5:881" data-name="Container">
                 <div className="relative shrink-0 size-[40px]" data-node-id="5:882" data-name="Icon">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon5} />
                 </div>
@@ -194,7 +194,7 @@ export default function ColonCancerScreening() {
               </div>
             </div>
             <div className="absolute bg-white border border-[#888981] border-solid h-[219.5px] left-[294px] rounded-[16px] top-0 w-[270px]" data-node-id="5:887" data-name="Container">
-              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16777200px] size-[80px] top-[32px]" data-node-id="5:888" data-name="Container">
+              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16px] size-[80px] top-[32px]" data-node-id="5:888" data-name="Container">
                 <div className="relative shrink-0 size-[40px]" data-node-id="5:889" data-name="Icon">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon6} />
                 </div>
@@ -206,7 +206,7 @@ export default function ColonCancerScreening() {
               </div>
             </div>
             <div className="absolute bg-white border border-[#888981] border-solid h-[219.5px] left-[588px] rounded-[16px] top-0 w-[270px]" data-node-id="5:897" data-name="Container">
-              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16777200px] size-[80px] top-[32px]" data-node-id="5:898" data-name="Container">
+              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16px] size-[80px] top-[32px]" data-node-id="5:898" data-name="Container">
                 <div className="relative shrink-0 size-[40px]" data-node-id="5:899" data-name="Icon">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon7} />
                 </div>
@@ -218,7 +218,7 @@ export default function ColonCancerScreening() {
               </div>
             </div>
             <div className="absolute bg-white border border-[#888981] border-solid h-[219.5px] left-[882px] rounded-[16px] top-0 w-[270px]" data-node-id="5:904" data-name="Container">
-              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16777200px] size-[80px] top-[32px]" data-node-id="5:905" data-name="Container">
+              <div className="absolute bg-[#e0edfd] content-stretch flex items-center justify-center left-[94px] px-[20px] rounded-[16px] size-[80px] top-[32px]" data-node-id="5:905" data-name="Container">
                 <div className="relative shrink-0 size-[40px]" data-node-id="5:906" data-name="Icon">
                   <img alt="" className="absolute block inset-0 max-w-none size-full" src={imgIcon8} />
                 </div>

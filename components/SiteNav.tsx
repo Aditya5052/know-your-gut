@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { label: "Colon Cancer & Screening", href: "/colon-cancer-screening" },
   { label: "Resources", href: "/resources" },
   { label: "Diagnosis & Support" },
-  { label: "About Us", href: "/about" },
+  { label: "About Us" },
   { label: "Events" },
 ];
 

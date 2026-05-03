@@ -7,7 +7,6 @@ import { usePathname, useRouter } from "next/navigation";
 const NAV_ROUTES: Record<string, string> = {
   "Colon Cancer & Screening": "/colon-cancer-screening",
   "Resources": "/resources",
-  "About Us": "/about",
 };
 
 /**
@@ -23,8 +22,6 @@ function routeForCtaText(raw: string): string | null {
     return "/colon-cancer-screening";
   if (/resource/.test(t) || /toolkit/.test(t) || /download/.test(t) || /guide/.test(t) || /infograph/.test(t) || /article/.test(t))
     return "/resources";
-  if (/volunteer/.test(t) || /ambassador/.test(t) || /campaign/.test(t) || /movement/.test(t) || /change/.test(t) || /awareness leads/.test(t))
-    return "/about";
   if (/back to home/.test(t) || /home$/.test(t)) return "/";
   return null;
 }

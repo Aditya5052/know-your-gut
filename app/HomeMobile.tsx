@@ -58,13 +58,19 @@ const QUICK_ACTIONS: CardLink[] = [
     Icon: (
       <div className="relative h-12 w-12">
         <div className="absolute inset-[8.33%_39.58%]">
-          <img alt="" className="block size-full max-w-none" src={iconScreeningA} />
+          <div className="absolute inset-[-5%_-20%]">
+            <img alt="" className="block size-full max-w-none" src={iconScreeningA} />
+          </div>
         </div>
         <div className="absolute inset-[8.33%_35.42%_91.67%_35.42%]">
-          <img alt="" className="block size-full max-w-none" src={iconScreeningB} />
+          <div className="absolute inset-[-2px_-14.29%]">
+            <img alt="" className="block size-full max-w-none" src={iconScreeningB} />
+          </div>
         </div>
         <div className="absolute inset-[66.67%_39.58%_33.33%_39.58%]">
-          <img alt="" className="block size-full max-w-none" src={iconScreeningC} />
+          <div className="absolute inset-[-2px_-20%]">
+            <img alt="" className="block size-full max-w-none" src={iconScreeningC} />
+          </div>
         </div>
       </div>
     ),
@@ -84,7 +90,6 @@ const QUICK_ACTIONS: CardLink[] = [
     ),
   },
   {
-    href: "/about",
     title: "Get Involved",
     description: "Be a part of the awareness movement.",
     Icon: (
@@ -175,10 +180,10 @@ const CHANGE_ACTIONS = [
 ];
 
 const FOOTER_LINKS = [
-  { href: "/about", label: "About the Campaign" },
+  { label: "About the Campaign" },
   { href: "/colon-cancer-screening", label: "Colon Cancer & Screening" },
   { href: "/resources", label: "Resources" },
-  { href: "/about", label: "Get Involved" },
+  { label: "Get Involved" },
 ];
 
 function ArrowIcon({ className = "" }: { className?: string }) {
@@ -460,12 +465,18 @@ export default function HomeMobile() {
                 data-name="List Item"
                 className="kyg-footer-link inline-block w-fit"
               >
-                <Link
-                  href={l.href}
-                  className="text-[15px] text-[#888981] transition-colors"
-                >
-                  <span className="relative inline-block">{l.label}</span>
-                </Link>
+                {l.href ? (
+                  <Link
+                    href={l.href}
+                    className="text-[15px] text-[#888981] transition-colors"
+                  >
+                    <span className="relative inline-block">{l.label}</span>
+                  </Link>
+                ) : (
+                  <span className="relative inline-block text-[15px] text-[#888981]">
+                    {l.label}
+                  </span>
+                )}
               </li>
             ))}
           </ul>

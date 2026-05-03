@@ -188,7 +188,7 @@ export default function ColonCancerMobile() {
               data-name="Container"
               className="bg-white border border-[#888981] rounded-[16px] flex flex-col items-center text-center gap-3 px-3 py-5 min-h-[170px] justify-center"
             >
-              <div className="bg-[#e0edfd] flex shrink-0 items-center justify-center rounded-full size-[64px]">
+              <div className="bg-[#e0edfd] flex shrink-0 items-center justify-center rounded-[16px] size-[64px]">
                 <img alt="" src={l.icon} className="size-8" />
               </div>
               <p className="font-medium font-helvetica-neue text-[#022887] text-[15px] leading-[20px]">
